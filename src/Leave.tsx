@@ -231,7 +231,7 @@ export default function Leave({ meId }: { meId: number }) {
         <div key={r.id} style={{ border: "1px solid #ccc", borderRadius: 6, padding: 10, marginBottom: 8 }}>
           <b>{r.leave_types?.name}</b>: {r.start_date} to {r.end_date} ({r.days} days)
           <br />
-          Status: <b>{r.status.replace("_", " ")}</b>
+          <span className={"badge badge-" + r.status}>{r.status.replace("_", " ")}</span>
           {r.decision_note && (<><br />{r.decision_note}</>)}
           {r.reason && (<><br />Reason: {r.reason}</>)}
           {r.leave_documents.map((d) => (
@@ -262,4 +262,5 @@ export default function Leave({ meId }: { meId: number }) {
     </div>
   );
 }
+
 

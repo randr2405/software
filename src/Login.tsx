@@ -42,82 +42,77 @@ export default function Login() {
     }
   }
 
+  function switchTo(m: "signin" | "forgot") {
+    setMode(m);
+    setError("");
+    setInfo("");
+  }
+
   return (
-    <div style={{ maxWidth: 360, margin: "80px auto", fontFamily: "sans-serif" }}>
-      <h1>SiteRoll</h1>
-      {mode === "signin" ? (
-        <>
-          <p>Sign in to continue</p>
-          <form onSubmit={handleLogin} style={{ display: "grid", gap: 12 }}>
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="username"
-              required
-              style={{ padding: 10 }}
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              required
-              style={{ padding: 10 }}
-            />
-            <button type="submit" disabled={busy} style={{ padding: 10 }}>
-              {busy ? "Signing in..." : "Sign in"}
-            </button>
-            {error && <p style={{ color: "crimson" }}>{error}</p>}
-          </form>
-          <p>
-            <button
-              onClick={() => {
-                setMode("forgot");
-                setError("");
-                setInfo("");
-              }}
-              style={{ background: "none", border: "none", color: "#2563eb", cursor: "pointer", padding: 0 }}
-            >
-              Forgot password?
-            </button>
-          </p>
-        </>
-      ) : (
-        <>
-          <p>Enter your email and we will send you a link to choose a new password.</p>
-          <form onSubmit={handleForgot} style={{ display: "grid", gap: 12 }}>
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="username"
-              required
-              style={{ padding: 10 }}
-            />
-            <button type="submit" disabled={busy} style={{ padding: 10 }}>
-              {busy ? "Sending..." : "Send reset link"}
-            </button>
-            {error && <p style={{ color: "crimson" }}>{error}</p>}
-            {info && <p style={{ color: "green" }}>{info}</p>}
-          </form>
-          <p>
-            <button
-              onClick={() => {
-                setMode("signin");
-                setError("");
-                setInfo("");
-              }}
-              style={{ background: "none", border: "none", color: "#2563eb", cursor: "pointer", padding: 0 }}
-            >
-              Back to sign in
-            </button>
-          </p>
-        </>
-      )}
+    <div className="auth-bg">
+      <div className="auth-card">
+        <div className="brand-lg">
+          <span className="brand-mark">S</span>
+          <span>SiteRoll</span>
+        </div>
+        <p className="muted center">by R&amp;R Site Solutions</p>
+
+        {mode === "signin" ? (
+          <>
+            <h2>Sign in</h2>
+            <form onSubmit={handleLogin} className="stack">
+              <label className="field">
+                <span>Email</span>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="username"
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Password</span>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+              </label>
+              {error && <div className="alert alert-error">{error}</div>}
+              <button type="submit" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
+            </form>
+            <p className="center">
+              <button className="link" onClick={() => switchTo("forgot")}>Forgot password?</button>
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Reset your password</h2>
+            <p className="muted">Enter your email and we will send you a link to choose a new password.</p>
+            <form onSubmit={handleForgot} className="stack">
+              <label className="field">
+                <span>Email</span>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="username"
+                  required
+                />
+              </label>
+              {error && <div className="alert alert-error">{error}</div>}
+              {info && <div className="alert alert-ok">{info}</div>}
+              <button type="submit" disabled={busy}>{busy ? "Sending..." : "Send reset link"}</button>
+            </form>
+            <p className="center">
+              <button className="link" onClick={() => switchTo("signin")}>Back to sign in</button>
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }

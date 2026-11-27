@@ -29,7 +29,7 @@ export default function App() {
     setRecovering(false);
   }
 
-  if (loading) return <p style={{ padding: 24 }}>Loading...</p>;
+  if (loading) return <div className="center-screen"><div className="spinner" /></div>;
   if (!session) return <Login />;
   return (
     <Secure session={session}>
@@ -37,3 +37,4 @@ export default function App() {
     </Secure>
   );
 }
+
